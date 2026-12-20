@@ -46,9 +46,9 @@ The firmware targets the [Elecrow CrowPanel Advanced 10.1-inch display](https://
 (DHE04310D, 1024×600), using the onboard ESP32-C6 for Wi-Fi. Use a suitable
 5 V power supply; USB alone may not be sufficient at full brightness.
 
-The following workflow builds on Linux, including over VS Code Remote SSH,
-and flashes a board connected to Windows. It uses ESP-IDF **v5.5.4**; the
-pinned Wi-Fi component does not support ESP-IDF 6.1.
+The following workflow builds on Linux, including over VS Code Remote SSH.
+It uses ESP-IDF **v5.5.4**; the pinned Wi-Fi component does not support
+ESP-IDF 6.1.
 
 1. Install ESP-IDF on the Linux host and activate its environment:
 
@@ -78,45 +78,14 @@ pinned Wi-Fi component does not support ESP-IDF 6.1.
    `sdkconfig` is Git-ignored, but it and the compiled firmware contain the
    credentials; keep them private.
 
+3. With the board connected to the build host, flash and monitor it. Replace
+   `PORT` with the board's serial port:
+
+   ```sh
+   idf.py -B "$HOME/.espressif/builds/immich-frame" -p PORT flash monitor
+   ```
+
 The separate Linux build directory avoids reusing Windows CMake files. On
 Windows network shares, the SDK Configuration Editor can fail because
 `cmd.exe` cannot use UNC working directories. A local build directory may
 help; the Linux workflow above avoids that Windows limitation.
-
-## Flash and monitor from Windows
-
-After the Linux build succeeds, copy the generated flash files to Windows.
-In PowerShell, replace `chalamander@hs2` with your SSH login and host:
-
-```powershell
-$remote = 'chalamander@hs2'
-$src = '/home/chalamander/.espressif/builds/immich-frame'
-$dest = Join-Path $env:USERPROFILE ("esp32-linux-flash-" + (Get-Date -Format 'yyyyMMdd-HHmmss'))
-New-Item -ItemType Directory -Path "$dest\bootloader", "$dest\partition_table" -Force | Out-Null
-
-scp "${remote}:${src}/flash_args" "${remote}:${src}/sample_project.bin" $dest
-if ($LASTEXITCODE -ne 0) { throw 'Copy failed' }
-scp "${remote}:${src}/bootloader/bootloader.bin" "$dest\bootloader"
-if ($LASTEXITCODE -ne 0) { throw 'Copy failed' }
-scp "${remote}:${src}/partition_table/partition-table.bin" "$dest\partition_table"
-if ($LASTEXITCODE -ne 0) { throw 'Copy failed' }
-```
-
-Replace `$src` if the Linux build directory differs. Close any serial monitor,
-then flash using the generated `flash_args`; replace `COM8` with the board's
-port:
-
-```powershell
-Set-Location $dest
-& 'C:\Espressif\tools\python\v5.5.4\venv\Scripts\python.exe' -m esptool --chip esp32p4 --port COM8 --baud 460800 write_flash '@flash_args'
-```
-
-Monitor the device with:
-
-```powershell
-& 'C:\Espressif\tools\python\v5.5.4\venv\Scripts\python.exe' -m serial.tools.miniterm COM8 115200
-```
-
-Press **Ctrl+]** to exit the monitor. If Wi-Fi connects but HTTP requests
-time out, check the configured URL, published port, and network/firewall
-access from the board's network.
