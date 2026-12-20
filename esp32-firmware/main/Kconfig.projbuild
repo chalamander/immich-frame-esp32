@@ -1,0 +1,28 @@
+menu "Immich Frame"
+
+config IMMICH_WIFI_SSID
+    string "Wi-Fi SSID"
+    default ""
+    help
+        SSID of the 2.4 GHz network shared with the image-stream host.
+
+config IMMICH_WIFI_PASSWORD
+    string "Wi-Fi password"
+    default ""
+    help
+        Password for the Wi-Fi network. Leave empty for an open network.
+
+config IMMICH_FRAME_URL
+    string "JPEG frame URL"
+    default "http://192.168.4.69:3001/frame.jpg"
+    help
+        URL of the latest JPEG image exposed by the Docker Compose service.
+
+config IMMICH_REFRESH_INTERVAL_MS
+    int "Frame refresh interval (ms)"
+    range 250 60000
+    default 1000
+    help
+        Delay between requests for the latest frame.
+
+endmenu

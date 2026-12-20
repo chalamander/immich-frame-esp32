@@ -19,6 +19,8 @@
 # Build artifacts and directories
 **/build/
 build/
+/build old/
+/build-unc/
 *.o
 *.a
 *.out
