@@ -14,7 +14,7 @@ config IMMICH_WIFI_PASSWORD
 
 config IMMICH_FRAME_URL
     string "JPEG frame URL"
-    default "http://192.168.4.69:3001/frame.jpg"
+    default "http://192.168.4.69:3002/frame.jpg"
     help
         URL of the latest JPEG image exposed by the Docker Compose service.
 
