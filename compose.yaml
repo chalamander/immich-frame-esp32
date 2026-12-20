@@ -1,0 +1,13 @@
+services:
+  image-stream:
+    build:
+      context: .
+    ports:
+      - "3001:3000"
+    environment:
+      TARGET_URL: "http://192.168.4.69:3000/"
+      WIDTH: "1024"
+      HEIGHT: "600"
+      FPS: "1"
+      JPEG_QUALITY: "80"
+    restart: unless-stopped

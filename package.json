@@ -1,0 +1,11 @@
+{
+  "name": "immich-frame-esp32",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "playwright": "1.57.0"
+  }
+}
