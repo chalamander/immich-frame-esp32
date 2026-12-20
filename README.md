@@ -1,6 +1,12 @@
 # Immich Frame ESP32-P4
 
-Monorepo for the ESP32-P4 client and the browser-based image-stream service.
+A DIY digital photo frame (made as a gift for a family member). 
+
+![CrowPanel displaying an image from the frame service](assets/photo-frame.jpg)
+
+Custom firmware written for an ESP32-P4-based display pulls images over the local network from a lightweight backend, which captures JPEG
+screenshots of an [Immich Kiosk](https://github.com/damongolding/immich-kiosk) instance.
+Immich Kiosk selects random photos from a local Immich instance and displays them with styled metadata overlays.
 
 ## Project layout
 
