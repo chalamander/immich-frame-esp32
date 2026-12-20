@@ -21,6 +21,7 @@ docker compose up -d --build
 docker compose ps
 ```
 
+JPEG quality defaults to `100` and can be changed with `JPEG_QUALITY`.
 The default published port is `3002` (`3002:3000` in Compose). If that port
 is already in use, change the host side of the mapping. From a device on the
 same network, check:

@@ -6,7 +6,7 @@ const height = Number(process.env.HEIGHT || 600);
 const targetUrl = process.env.TARGET_URL || "http://192.168.4.69:3000/";
 const port = Number(process.env.PORT || 3000);
 const fps = Math.min(30, Math.max(1, Number(process.env.FPS || 10)));
-const jpegQuality = Math.min(100, Math.max(40, Number(process.env.JPEG_QUALITY || 80)));
+const jpegQuality = Math.min(100, Math.max(40, Number(process.env.JPEG_QUALITY || 100)));
 const intervalMs = Math.floor(1000 / fps);
 
 let browser;

@@ -237,7 +237,7 @@ static esp_err_t init_display(void)
             .buff_dma = false,
             .buff_spiram = true,
             .sw_rotate = true,
-            .swap_bytes = true,
+            .swap_bytes = false,
             .direct_mode = true,
         },
     };
