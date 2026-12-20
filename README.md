@@ -4,9 +4,10 @@ A DIY digital photo frame (made as a gift for a family member).
 
 ![CrowPanel displaying an image from the frame service](assets/photo-frame.jpg)
 
-Custom firmware written for an ESP32-P4-based display pulls images over the local network from a lightweight backend, which captures JPEG
-screenshots of an [Immich Kiosk](https://github.com/damongolding/immich-kiosk) instance.
-Immich Kiosk selects random photos from a local Immich instance and displays them with styled metadata overlays.
+Custom firmware written for an ESP32-P4-based display pulls images over the local network from a lightweight backend, which serves JPEG screen captures of an [Immich Kiosk](https://github.com/damongolding/immich-kiosk) instance (to minimise processing on the client's embedded chip).
+Immich Kiosk - set up separately from this project - selects random photos from a local Immich instance and displays them with styled metadata overlays.
+
+This project contains the code for the custom ESP32 firmware and a simple web server. It can be used to serve any web page on the display, not just Immich Kiosk, just change `HOST_IP` and the port number. 
 
 ## Project layout
 
