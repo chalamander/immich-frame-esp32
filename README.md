@@ -1,4 +1,4 @@
-# Immich Frame ESP32-P4
+# Immich Frame ESP32
 
 A compact, always-on photo frame that captures a web page and streams it to an ESP32-P4 display. It is designed around [Immich Kiosk](https://github.com/damongolding/immich-kiosk), but can display any web page reachable from the image-stream container.
 
