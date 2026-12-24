@@ -5,7 +5,7 @@ services:
     ports:
       - "3002:3000"
     environment:
-      TARGET_URL: "http://192.168.4.69:3000/"
+      TARGET_URL: "${TARGET_URL:?Set TARGET_URL to the page URL}"
       WIDTH: "1024"
       HEIGHT: "600"
       FPS: "1"

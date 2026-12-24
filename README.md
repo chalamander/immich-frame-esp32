@@ -27,7 +27,13 @@ The repository contains:
 ## Start the image service
 
 1. Install and start Immich Kiosk separately, then copy its local URL.
-2. Edit `TARGET_URL` in [`compose.yaml`](compose.yaml). The URL must be reachable by the Docker container, not only by a browser on the Docker host.
+2. Set `TARGET_URL` to the page URL. The URL must be reachable by the Docker container, not only by a browser on the Docker host:
+
+   ```sh
+   export TARGET_URL="http://YOUR_KIOSK_IP:3000/"
+   ```
+
+   Alternatively, set `TARGET_URL` in a `.env` file next to [`compose.yaml`](compose.yaml).
 3. From the repository root, start the service:
 
    ```sh
@@ -49,7 +55,7 @@ Useful Compose settings are:
 
 | Setting | Default | Purpose |
 | --- | --- | --- |
-| `TARGET_URL` | Kiosk or web page URL | Page Chromium renders |
+| `TARGET_URL` | Required | Kiosk or web page URL Chromium renders |
 | `WIDTH` / `HEIGHT` | `1024` / `600` | Browser and capture size |
 | `FPS` | `1` | Capture rate, from 1 to 30 |
 | `JPEG_QUALITY` | `100` | JPEG quality, from 40 to 100 |
